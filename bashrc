@@ -2,7 +2,7 @@
 HISTSIZE=100000
 HISTFILESIZE=100000
 shopt -s histappend
-HISTCONTROL=ignoredups:erasedups
+HISTCONTROL=ignoredups:ignorespace:erasedups
 # https://unix.stackexchange.com/a/48116 "After trying this for a bit, I've actually found that running only history -a, without -c and -r, is better usability-wise... commands you run are available instantly in new shells even before exiting the current shell, but not in concurrently running shells. This way Arrow-Up still always selects the last-run commands of the current session, which I find much less confusing"
 PROMPT_COMMAND="history -a; $PROMPT_COMMAND"
 
@@ -11,8 +11,8 @@ export COMP_KNOWN_HOSTS_WITH_HOSTFILE=""
 
 # https://unix.stackexchange.com/a/125386
 function mkcd() {
-    mkdir -p -- "$1" &&
-       cd -P -- "$1"
+    mkdir -p -- "$1" && \
+       cd -P -- "$1" || return
 }
 
 
