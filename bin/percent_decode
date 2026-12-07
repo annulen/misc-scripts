@@ -1,0 +1,3 @@
+#!/usr/bin/env perl
+use URI::Escape;
+print uri_unescape($ARGV[0]);

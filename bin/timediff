@@ -1,0 +1,11 @@
+#!/usr/bin/env perl
+
+use Date::Parse;
+use POSIX qw/strftime/;
+use strict;
+use warnings;
+
+@ARGV == 2 or die "Need 2 dates as arguments";
+my ($x, $y) = map { str2time $_ } @ARGV;
+my $diff = strftime '%T', gmtime($y - $x);
+print "$diff\n";
